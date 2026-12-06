@@ -1,0 +1,7 @@
+# Python 靜態檢查（docs/15 A2）：`uvx ruff@0.14.5 check services tools eval`，CI 也跑這個。
+# 預設規則（pyflakes＋pycodestyle 的錯誤類）；下面三條是移植舊程式時保留的寫法（單字母變數 l、lambda、分號），不算錯。
+target-version = "py312"
+line-length = 160
+
+[lint]
+ignore = ["E741", "E731", "E702"]

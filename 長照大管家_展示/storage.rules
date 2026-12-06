@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// 個案圖片／檔案（cases/<case_id>/<message_id>.<ext>）只由後端（core，用服務帳戶）讀寫；
+// 服務帳戶不受這裡的規則限制。網頁與 LINE 都不直接連 Storage，一律經過 gateway 驗證身分後由後端轉送，
+// 所以用戶端一律拒絕。
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

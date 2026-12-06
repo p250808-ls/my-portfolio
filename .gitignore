@@ -1,4 +1,4 @@
-# ¾÷±K¸ê°T
+# ï¿½ï¿½ï¿½Kï¿½ï¿½T
 .env
 *.key
 credentials*.json
@@ -12,7 +12,8 @@ venv/
 # Node
 node_modules/
 
-# ¨t²ÎÀÉ
+# ï¿½tï¿½ï¿½ï¿½ï¿½
 Thumbs.db
 desktop.ini
 .DS_Store
+æ•¸ä½å„€éŒ¶æ¿(è³‡æ–™åº«)/kmv-esg/

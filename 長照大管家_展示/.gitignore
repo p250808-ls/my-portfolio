@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+dist/
+build/
+
+# 環境變數與機密
+.env
+.env.*
+!.env.example
+
+# Claude Code 本機設定
+.claude/settings.local.json
+
+# 編輯器 / IDE
+.vscode/
+.idea/
+
+# 作業系統
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 記錄檔
+*.log
+logs/
+
+# 規定：不放 SQLite（遷移快照請放在專案外的暫存資料夾）
+*.sqlite
+*.sqlite-*
+*.db
+
+# 測試結果（新舊比對，每次執行都會產生）
+eval/results/
+.ruff_cache/
+
+# TypeScript 增量建置快取
+*.tsbuildinfo
+
+# Firebase CLI 部署快取
+.firebase/
+
+# 一鍵部署的本機紀錄（各服務最後部署的 commit）
+.deploy-state.json

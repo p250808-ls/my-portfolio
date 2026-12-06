@@ -1,0 +1,44 @@
+{
+  "_說明": "知識庫匯入範圍（docs/16）。只在這裡增減分類；tools/kb_laws.py（moj）、tools/kb_tycg_laws.py（tycg_law）、tools/kb_tycg_pdf.py（tycg_pdf）讀這份。",
+  "moj": {
+    "_說明": "全國法規資料庫（法務部）公開資料：中文法律、中文命令。只收「行政＞衛生福利部＞（下列分類）」的現行法規（廢止的不收）。",
+    "law_url": "https://law.moj.gov.tw/api/ch/law/json",
+    "order_url": "https://law.moj.gov.tw/api/ch/order/json",
+    "ministry": "衛生福利部",
+    "categories": [
+      "醫事目",
+      "社會及家庭目",
+      "社會保險目",
+      "國民健康目",
+      "長期照顧目",
+      "心理健康目",
+      "保護服務目",
+      "社會救助及社工目",
+      "護理及健康照護目",
+      "口腔健康目",
+      "中醫藥目",
+      "中央健康保險目"
+    ],
+    "audience": "staff"
+  },
+  "tycg_law": {
+    "_說明": "桃園市法規查詢系統（law.tycg.gov.tw）依法規體系分類抓取：自治條例、自治規則、行政規則都收（2026-11-29 使用者選社會局＋衛生局主管）。網站沒有整批下載，逐頁讀取、每頁間隔 1.5 秒。",
+    "base": "https://law.tycg.gov.tw/",
+    "categories": {
+      "04": "社會類",
+      "17": "衛生類"
+    },
+    "delay_s": 1.5,
+    "audience": "staff"
+  },
+  "tycg_pdf": {
+    "_說明": "桃園市政府衛生局長期照護網（care.tycg.gov.tw）的 PDF：衛生福利部函釋專區、A單位聯繫會議。只處理知識庫還沒有的檔案（比對檔案 SHA-1），用舊專案 kb_ingest.py 只讀執行清理。",
+    "pages": {
+      "https://care.tycg.gov.tw/cp.aspx?n=412": "函釋",
+      "https://care.tycg.gov.tw/cp.aspx?n=27039": "會議"
+    },
+    "file_host": "https://ws.tycg.gov.tw/",
+    "delay_s": 1.5,
+    "audience": "staff"
+  }
+}

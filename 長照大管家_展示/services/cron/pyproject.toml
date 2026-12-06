@@ -1,0 +1,22 @@
+[project]
+name = "daguanjia-cron"
+version = "0.1.0"
+description = "長照大管家 Railway Cron：每日工作（知識庫喚醒、每週法規同步等），跑完即結束"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "psycopg[binary]>=3.2,<4",
+    "openai>=1.66,<3",            # 每週法規同步（tools/kb_laws.py 的 embedding）
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cron"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

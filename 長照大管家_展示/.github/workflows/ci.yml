@@ -1,0 +1,60 @@
+# 自動檢查（docs/15 A2）：每次 push／PR 跑型別檢查、靜態檢查、全部測試。
+# 新舊比對（要讀舊專案）與知識庫測試在這裡會自動略過；測試用的 Postgres 只套 db/migrations，不放任何真實資料。
+name: CI
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ts:
+    name: TypeScript（gateway、web）
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres, POSTGRES_DB: daguanjia_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TZ: Asia/Taipei
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/daguanjia_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: DATABASE_URL="$TEST_DATABASE_URL" npm run db:up
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  python:
+    name: Python（core、cron、tools）
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres, POSTGRES_DB: daguanjia_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TZ: Asia/Taipei
+      LINE_DRY_RUN: "1"
+      PYTHONIOENCODING: utf-8
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/daguanjia_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: astral-sh/setup-uv@v10.3.3    # v8 起沒有大版本標籤（@v10），要寫完整版本
+        with: { version: "0.13.7" }
+      - run: npm ci --no-audit --no-fund
+      - run: DATABASE_URL="$TEST_DATABASE_URL" npm run db:up
+      - run: npm run lint:py
+      - run: uv run --directory services/core pytest -q
+      - run: uv run --directory services/cron pytest -q
+      - run: uv run --directory tools pytest -q

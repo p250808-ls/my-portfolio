@@ -1,0 +1,41 @@
+{
+  "name": "changzhao-daguanjia",
+  "private": true,
+  "type": "module",
+  "description": "長照大管家：長照法規知識庫重寫版（monorepo）",
+  "workspaces": [
+    "apps/gateway",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:up": "dbmate --env DATABASE_URL --migrations-dir db/migrations --no-dump-schema up",
+    "db:down": "dbmate --env DATABASE_URL --migrations-dir db/migrations --no-dump-schema down",
+    "db:status": "dbmate --env DATABASE_URL --migrations-dir db/migrations status",
+    "db:new": "dbmate --migrations-dir db/migrations new",
+    "kb:up": "dbmate --env SUPABASE_DB_URL --migrations-dir db/kb --migrations-table kb_schema_migrations --no-dump-schema up",
+    "kb:status": "dbmate --env SUPABASE_DB_URL --migrations-dir db/kb --migrations-table kb_schema_migrations status",
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint apps scripts",
+    "lint:py": "uvx ruff@0.14.5 check services tools eval",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "deploy": "node scripts/deploy.mjs",
+    "local:core": "railway run -e development -s local -- uv run --directory services/core python -m core.serve",
+    "local:gateway": "railway run -e development -s local -- npm run dev -w apps/gateway",
+    "local:web": "railway run -e development -s local -- npm run dev -w apps/web",
+    "local:db:up": "railway run -e development -s local -- npm run db:up",
+    "local:test": "railway run -e development -s local -- npm test",
+    "local:pytest": "railway run -e development -s local -- uv run --directory services/core pytest -q"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "dbmate": "2.38.2",
+    "eslint": "9.39.1",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "firebase-tools": "15.35.0",
+    "typescript-eslint": "8.46.2"
+  }
+}

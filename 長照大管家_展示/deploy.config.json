@@ -1,0 +1,12 @@
+{
+  "_說明": "正式環境的公開設定（不是秘密）。一鍵部署 scripts/deploy.mjs 讀這份；改網址時也要改 firebase.json 的 CSP 與 gateway 的 WEB_ORIGINS（docs/07）。",
+  "gateway_url": "https://gateway-example.up.railway.app",
+  "web_url": "https://your-firebase-project.web.app",
+  "firebase_project": "your-firebase-project",
+  "railway_env": "production",
+  "railway_services": {
+    "core": ["core"],
+    "gateway": ["gateway"],
+    "cron": ["cron", "reminders"]
+  }
+}

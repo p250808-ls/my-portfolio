@@ -1,0 +1,21 @@
+[project]
+name = "daguanjia-tools"
+version = "0.1.0"
+description = "長照大管家一次性工具：知識庫匯入、價格資料匯出、SQLite 遷移"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "psycopg[binary]>=3.2,<4",
+    "openai>=1.66,<3",
+    "httpx>=0.27,<1",
+    "google-auth>=2.30,<3",
+    "requests>=2.32,<3",
+    "pillow>=13.0.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

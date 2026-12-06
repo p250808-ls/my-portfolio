@@ -1,0 +1,19 @@
+{
+  "_說明": "TS（gateway）與 Python（core、tools）共用的規則與常數，只在這裡改（docs/15 A1）。work_params 與舊系統 crm_store.WORK_PARAMS 相同（core 測試會比對）。",
+  "work_params": {
+    "new_case_days": { "default": 3, "min": 1, "max": 10, "label": "新案：收到派案日隔天起幾個工作日內完成家訪並送出照顧計畫" },
+    "plan_days": { "default": 3, "min": 1, "max": 10, "label": "家訪／複評後幾個工作日內送出照顧計畫" },
+    "keyin_days": { "default": 3, "min": 1, "max": 10, "label": "AA02 電訪後幾個工作日內登打照管系統" },
+    "refer_days": { "default": 5, "min": 1, "max": 15, "label": "照專核定（簽核異動）後幾個工作日內派案給 B單位／通知" },
+    "discharge_days": { "default": 3, "min": 1, "max": 10, "label": "出院準備：實際出院日隔天起幾個日曆日（不分假日）內完成" },
+    "urgent_left": { "default": 2, "min": 1, "max": 5, "label": "剩幾個工作日（含今天）起變紅色預警" },
+    "month_red_day": { "default": 20, "min": 10, "max": 28, "label": "每月幾號起，還沒電訪／還沒約家訪就紅色預警" },
+    "month_tight_days": { "default": 3, "min": 0, "max": 10, "label": "家訪約在月底最後幾天時提示注意" }
+  },
+  "capacity_params": {
+    "day_minutes": { "default": 480, "min": 60, "max": 720, "label": "每位個管師每天可排的工作時間（分鐘）" },
+    "call_minutes": { "default": 10, "min": 1, "max": 60, "label": "每通電訪估計幾分鐘" }
+  },
+  "appt_status": { "requested": "待確認", "confirmed": "已確認", "cancelled": "已取消", "done": "已完成" },
+  "line_menu": { "family": "長照小幫手主選單", "staff": "長照小幫手個管師選單" }
+}
